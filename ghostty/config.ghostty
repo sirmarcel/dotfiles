@@ -1,5 +1,10 @@
 # Ghostty (macOS). Linked to ~/.config/ghostty/config.ghostty by install.sh.
 font-family = Berkeley Mono
+# Condensed faces share the family, so pin the regular-width styles explicitly.
+font-style = Regular
+font-style-bold = Bold
+font-style-italic = Oblique
+font-style-bold-italic = Bold Oblique
 font-size = 16
 
 # Start fish directly, so the login shell can stay zsh (changing it with chsh
