@@ -17,9 +17,41 @@ end
 if status is-interactive
     set -g fish_greeting
 
-    # fzf key bindings: Ctrl-R history, Ctrl-T files, Alt-C cd
-    if type -q fzf
-        fzf --fish | source
+    # hydro prompt (plugin, see fish_plugins)
+    set -g hydro_symbol_prompt ⤳
+    set -g hydro_multiline true
+    set -g hydro_symbol_git_dirty " ◍"
+
+    # fzf key bindings come from the fzf.fish plugin (see fish_plugins):
+    # Ctrl-R history, Ctrl-Alt-F files, Ctrl-Alt-L git log, Ctrl-Alt-S git
+    # status, Ctrl-V variables, Ctrl-Alt-P processes.
+
+    # z <dir> jumps by frecency, zi picks with fzf
+    if type -q zoxide
+        zoxide init fish | source
+    end
+
+    abbr --add gco git checkout
+    abbr --add gst git status
+    abbr --add gd git diff
+    abbr --add ga git add
+    abbr --add gc git commit
+    abbr --add gp git push
+    abbr --add gl git pull
+
+    if type -q eza
+        alias l eza
+        alias ls eza
+        alias ll "eza --long --git --header"
+        alias la "eza --long --git --header --all"
+        alias tree "eza --tree --long"
+    end
+end
+
+# `cd.. 3` goes up three directories.
+function cd..
+    for i in (seq $argv[1])
+        cd ..
     end
 end
 

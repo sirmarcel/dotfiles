@@ -1,13 +1,13 @@
 # dotfiles
 
-fish + fzf + z + gh + [fresh](https://getfresh.dev) (+ Ghostty on macOS), for Linux dev machines and Macs.
+fish (hydro prompt, fzf.fish) + fzf + gh + [fresh](https://getfresh.dev) + eza, fd, bat, zoxide, btm (+ Ghostty on macOS), for Linux dev machines and Macs.
 
 **This repo is public. Never commit tokens, keys or other secrets.** Put
 machine-specific or private settings in `~/.config/fish/local.fish`, which is
 sourced by `config.fish` and ignored by git.
 
 `install.sh` links the fish config, installs fish plugins with fisher, and
-installs fish, fzf, gh and fresh in one of two ways:
+installs fish, fzf, gh, fresh, eza, fd, bat, zoxide and btm in one of two ways:
 
 | Machine | Tools | Switching to fish |
 | --- | --- | --- |
@@ -38,6 +38,12 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
+## Shell cheat sheet
+
+- `z <dir>` jumps to a frequently used directory, `zi` picks one with fzf (zoxide).
+- Ctrl-R history, Ctrl-Alt-F files, Ctrl-Alt-L git log, Ctrl-Alt-S git status, Ctrl-V variables, Ctrl-Alt-P processes (fzf.fish).
+- `ls`/`ll`/`la`/`tree` are eza; git abbrs `gst gd ga gc gp gl gco`; `cd.. N` goes up N levels.
+
 ## Layout
 
 | Path | Linked to |
@@ -46,6 +52,8 @@ git config --global user.email "you@example.com"
 | `fish/fish_plugins` | `~/.config/fish/fish_plugins` (fisher plugin list) |
 | `fish/functions/*.fish` | `~/.config/fish/functions/` (your own commands) |
 | `git/gitconfig` | included from `~/.gitconfig` |
+| `macos/` | not linked; manual Mac setup (keyboard layout), see `macos/README.md` |
+| `claude/commands/journal.md` | not linked; Claude Code `/journal` command, copy to `~/.claude/commands/` |
 
 To add a command, create `fish/functions/<name>.fish` and re-run `install.sh`.
 To add a fish plugin, run `fisher install <owner/repo>`, which records it in

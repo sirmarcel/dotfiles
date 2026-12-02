@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Set up fish, fzf, z, gh and fresh (editor), and link config files into $HOME.
+# Set up fish, fzf, gh, fresh (editor) and some Rust CLI tools (eza, fd, bat,
+# zoxide, btm), and link config files into $HOME.
 #
 # - Linux dev machines: can run automatically on every start (e.g. from a
 #   dotfiles hook). Tools are downloaded into ~/.local/bin, which should be in
@@ -19,6 +20,11 @@ FISH_VERSION=4.9.3
 FZF_VERSION=0.75.0
 GH_VERSION=2.106.0
 FRESH_VERSION=0.5.10
+EZA_VERSION=0.23.5
+FD_VERSION=10.5.2
+BAT_VERSION=0.27.0
+ZOXIDE_VERSION=0.10.0
+BOTTOM_VERSION=0.15.0
 
 log() { printf '\033[1;34m[dotfiles]\033[0m %s\n' "$*"; }
 
@@ -35,6 +41,17 @@ link() {
   fi
   ln -s "$src" "$dst"
   log "linked $dst"
+}
+
+# Download tarball $3 and put its member $2 into $BIN as $1, unless present.
+fetch_bin() {
+  local name="$1" member="$2" url="$3" tmp
+  [ -x "$BIN/$name" ] && return
+  log "installing $name"
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles.XXXXXX")"
+  curl -fsSL "$url" | tar -xz -C "$tmp" "$member"
+  mv "$tmp/$member" "$BIN/$name"
+  rm -rf "$tmp"
 }
 
 install_linux() {
@@ -64,6 +81,14 @@ install_linux() {
     curl -fsSL "https://github.com/sinelaw/fresh/releases/download/v$FRESH_VERSION/fresh-editor-$fish_arch-unknown-linux-musl.tar.gz" |
       tar -xz -C "$BIN" --strip-components=1 "fresh-editor-$fish_arch-unknown-linux-musl/fresh"
   fi
+
+  # Rust CLI tools. eza has no aarch64 musl build, so use gnu for it.
+  local t="$fish_arch-unknown-linux-musl"
+  fetch_bin eza ./eza "https://github.com/eza-community/eza/releases/download/v$EZA_VERSION/eza_$fish_arch-unknown-linux-gnu.tar.gz"
+  fetch_bin fd "fd-v$FD_VERSION-$t/fd" "https://github.com/sharkdp/fd/releases/download/v$FD_VERSION/fd-v$FD_VERSION-$t.tar.gz"
+  fetch_bin bat "bat-v$BAT_VERSION-$t/bat" "https://github.com/sharkdp/bat/releases/download/v$BAT_VERSION/bat-v$BAT_VERSION-$t.tar.gz"
+  fetch_bin zoxide zoxide "https://github.com/ajeetdsouza/zoxide/releases/download/v$ZOXIDE_VERSION/zoxide-$ZOXIDE_VERSION-$t.tar.gz"
+  fetch_bin btm btm "https://github.com/ClementTsang/bottom/releases/download/$BOTTOM_VERSION/bottom_$t.tar.gz"
 
   # The system may already ship gh; only install our own if there is none.
   if ! command -v gh >/dev/null 2>&1 && [ ! -x "$BIN/gh" ]; then
@@ -95,7 +120,7 @@ install_macos() {
     exit 1
   fi
   local pkg
-  for pkg in fish fzf gh fresh-editor; do
+  for pkg in fish fzf gh fresh-editor eza fd bat zoxide bottom; do
     brew list --formula "$pkg" >/dev/null 2>&1 || brew install "$pkg"
   done
   FISH="$(brew --prefix)/bin/fish"
@@ -125,14 +150,14 @@ if ! git config --global --get-all include.path 2>/dev/null | grep -qxF "$DOTFIL
   log "included git/gitconfig from ~/.gitconfig"
 fi
 
-# --- fish plugins (fisher + z) ----------------------------------------------
-if ! "$FISH" -c 'type -q fisher' 2>/dev/null; then
+# --- fish plugins (fisher, hydro, fzf.fish) ---------------------------------
+if ! "$FISH" -c 'type -q fisher; and type -q fzf_configure_bindings' 2>/dev/null; then
   log "installing fisher and plugins"
   "$FISH" -c 'curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update'
 fi
 # fisher reports success even when downloads fail, so check for ourselves.
-if ! "$FISH" -c 'type -q fisher; and type -q z' 2>/dev/null; then
-  log "WARNING: fish plugins (fisher, z) did not install. Retry with: fish -c 'fisher update'"
+if ! "$FISH" -c 'type -q fisher; and type -q fzf_configure_bindings' 2>/dev/null; then
+  log "WARNING: fish plugins did not install. Retry with: fish -c 'fisher update'"
 fi
 
 # --- done -------------------------------------------------------------------
