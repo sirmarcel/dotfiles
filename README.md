@@ -1,13 +1,14 @@
 # dotfiles
 
-fish (hydro prompt, fzf.fish) + fzf + gh + [fresh](https://getfresh.dev) + eza, fd, bat, zoxide, btm (+ Ghostty on macOS), for Linux dev machines and Macs.
+fish (hydro prompt, fzf.fish) + fzf + gh + [fresh](https://getfresh.dev) + [emde](https://github.com/jonkhler/emde) + eza, fd, bat, zoxide, btm (+ Ghostty on macOS), for Linux dev machines and Macs.
 
 **This repo is public. Never commit tokens, keys or other secrets.** Put
 machine-specific or private settings in `~/.config/fish/local.fish`, which is
 sourced by `config.fish` and ignored by git.
 
 `install.sh` links the fish config, installs fish plugins with fisher, and
-installs fish, fzf, gh, fresh, eza, fd, bat, zoxide and btm in one of two ways:
+installs fish, fzf, gh, fresh, eza, fd, bat, zoxide and btm in one of two ways
+(emde is a pinned, checksum-verified download into `~/.local/bin` on both):
 
 | Machine | Tools | Switching to fish |
 | --- | --- | --- |

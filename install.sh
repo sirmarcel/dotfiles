@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Set up fish, fzf, gh, fresh (editor) and some Rust CLI tools (eza, fd, bat,
-# zoxide, btm), and link config files into $HOME.
+# Set up fish, fzf, gh, fresh (editor), emde (markdown reader) and some Rust
+# CLI tools (eza, fd, bat, zoxide, btm), and link config files into $HOME.
 #
 # - Linux dev machines: can run automatically on every start (e.g. from a
 #   dotfiles hook). Tools are downloaded into ~/.local/bin, which should be in
 #   a persistent home directory. No sudo needed.
-# - macOS: tools come from Homebrew, which must already be installed. Ghostty
+# - macOS: tools come from Homebrew, which must already be installed (emde is
+#   downloaded into ~/.local/bin, as on Linux). Ghostty
 #   starts fish; chsh is optional (printed at the end).
 #
 # Safe to run repeatedly: anything already installed or linked is left alone.
@@ -25,8 +26,38 @@ FD_VERSION=10.5.2
 BAT_VERSION=0.27.0
 ZOXIDE_VERSION=0.10.0
 BOTTOM_VERSION=0.15.0
+# emde has no Homebrew formula, so this one is a pinned download on macOS too.
+EMDE_VERSION=0.1.4
 
 log() { printf '\033[1;34m[dotfiles]\033[0m %s\n' "$*"; }
+
+# Download emde (markdown reader) for target triple $1 into ~/.local/bin,
+# checking the archive against the checksum published with the release.
+install_emde() {
+  local name="emde-$EMDE_VERSION-$1" tmp want got
+  local url="https://github.com/jonkhler/emde/releases/download/v$EMDE_VERSION"
+  [ -x "$BIN/emde" ] && return
+  log "installing emde $EMDE_VERSION"
+  mkdir -p "$BIN"
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles.XXXXXX")"
+  curl -fsSL -o "$tmp/$name.tar.gz" "$url/$name.tar.gz"
+  want="$(curl -fsSL "$url/$name.tar.gz.sha256" | awk '{print $1}')"
+  if command -v sha256sum >/dev/null 2>&1; then
+    got="$(sha256sum "$tmp/$name.tar.gz" | awk '{print $1}')"
+  else
+    got="$(shasum -a 256 "$tmp/$name.tar.gz" | awk '{print $1}')"
+  fi
+  if [ -z "$want" ] || [ "$want" != "$got" ]; then
+    rm -rf "$tmp"
+    log "emde checksum mismatch, not installing"
+    exit 1
+  fi
+  tar -xz -C "$tmp" -f "$tmp/$name.tar.gz"
+  mv "$tmp/$name/emde" "$BIN/emde"
+  mkdir -p "$HOME/.config/fish/completions"
+  cp "$tmp/$name/completions/emde.fish" "$HOME/.config/fish/completions/emde.fish"
+  rm -rf "$tmp"
+}
 
 # Symlink $1 (in this repo) to $2. An existing real file is moved aside first.
 link() {
@@ -90,6 +121,8 @@ install_linux() {
   fetch_bin zoxide zoxide "https://github.com/ajeetdsouza/zoxide/releases/download/v$ZOXIDE_VERSION/zoxide-$ZOXIDE_VERSION-$t.tar.gz"
   fetch_bin btm btm "https://github.com/ClementTsang/bottom/releases/download/$BOTTOM_VERSION/bottom_$t.tar.gz"
 
+  install_emde "$fish_arch-unknown-linux-gnu"
+
   # The system may already ship gh; only install our own if there is none.
   if ! command -v gh >/dev/null 2>&1 && [ ! -x "$BIN/gh" ]; then
     log "installing gh $GH_VERSION"
@@ -123,6 +156,10 @@ install_macos() {
   for pkg in fish fzf gh fresh-editor eza fd bat zoxide bottom; do
     brew list --formula "$pkg" >/dev/null 2>&1 || brew install "$pkg"
   done
+  case "$(uname -m)" in
+    arm64) install_emde aarch64-apple-darwin ;;
+    *) install_emde x86_64-apple-darwin ;;
+  esac
   FISH="$(brew --prefix)/bin/fish"
 }
 
