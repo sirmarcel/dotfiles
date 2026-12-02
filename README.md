@@ -1,0 +1,52 @@
+# dotfiles
+
+fish + fzf + z + gh + [fresh](https://getfresh.dev) (+ Ghostty on macOS), for Linux dev machines and Macs.
+
+**This repo is public. Never commit tokens, keys or other secrets.** Put
+machine-specific or private settings in `~/.config/fish/local.fish`, which is
+sourced by `config.fish` and ignored by git.
+
+`install.sh` links the fish config, installs fish plugins with fisher, and
+installs fish, fzf, gh and fresh in one of two ways:
+
+| Machine | Tools | Switching to fish |
+| --- | --- | --- |
+| Linux (no root) | pinned downloads into `~/.local/bin` (no sudo) | block at the end of `~/.bashrc` (bypass with `NO_FISH=1 bash`) |
+| Mac | `brew install` (Homebrew must be installed) | Ghostty starts fish (`ghostty/config.ghostty`); `chsh` optional (needs admin) |
+
+## Linux
+
+Clone the repo and run `install.sh`, or point your dev environment's dotfiles
+feature at this repo so it runs on every start. Tools go into `~/.local/bin`,
+so no root is needed.
+
+## macOS
+
+Install [Homebrew](https://brew.sh) first, then:
+
+```sh
+git clone git@github.com:sirmarcel/dotfiles.git ~/dotfiles
+~/dotfiles/install.sh
+```
+
+## Git identity
+
+Set once per machine. This writes to `~/.gitconfig`, not to this repo:
+
+```sh
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+## Layout
+
+| Path | Linked to |
+| --- | --- |
+| `fish/config.fish` | `~/.config/fish/config.fish` |
+| `fish/fish_plugins` | `~/.config/fish/fish_plugins` (fisher plugin list) |
+| `fish/functions/*.fish` | `~/.config/fish/functions/` (your own commands) |
+| `git/gitconfig` | included from `~/.gitconfig` |
+
+To add a command, create `fish/functions/<name>.fish` and re-run `install.sh`.
+To add a fish plugin, run `fisher install <owner/repo>`, which records it in
+`fish/fish_plugins`.

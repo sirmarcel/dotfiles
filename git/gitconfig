@@ -1,0 +1,18 @@
+# Shared git settings, included from ~/.gitconfig by install.sh.
+# Your name and email live in ~/.gitconfig itself (see README), not here,
+# because this repo is public.
+
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[diff]
+	algorithm = histogram
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true

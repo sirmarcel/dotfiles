@@ -1,0 +1,6 @@
+# Machine-local or secret files: never commit these.
+local.fish
+*.local
+.env
+*.bak
+.DS_Store
