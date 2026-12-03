@@ -1,13 +1,13 @@
 # dotfiles
 
-fish (hydro prompt, fzf.fish) + fzf + gh + [fresh](https://getfresh.dev) + [emde](https://github.com/jonkhler/emde) + eza, fd, bat, zoxide, btm (+ Ghostty on macOS), for Linux dev machines and Macs.
+fish (hydro prompt, fzf.fish) + fzf + gh + [fresh](https://getfresh.dev) + [emde](https://github.com/jonkhler/emde) + eza, fd, bat, zoxide, btm, [delta](https://github.com/dandavison/delta) (+ Ghostty on macOS), for Linux dev machines and Macs.
 
 **This repo is public. Never commit tokens, keys or other secrets.** Put
 machine-specific or private settings in `~/.config/fish/local.fish`, which is
 sourced by `config.fish` and ignored by git.
 
 `install.sh` links the fish config, installs fish plugins with fisher, and
-installs fish, fzf, gh, fresh, eza, fd, bat, zoxide and btm in one of two ways
+installs fish, fzf, gh, fresh, eza, fd, bat, zoxide, btm and delta in one of two ways
 (emde is a pinned, checksum-verified download into `~/.local/bin` on both):
 
 | Machine | Tools | Switching to fish |
@@ -44,6 +44,7 @@ git config --global user.email "you@example.com"
 - `z <dir>` jumps to a frequently used directory, `zi` picks one with fzf (zoxide).
 - Ctrl-R history, Ctrl-Alt-F files, Ctrl-Alt-L git log, Ctrl-Alt-S git status, Ctrl-V variables, Ctrl-Alt-P processes (fzf.fish).
 - `ls`/`ll`/`la`/`tree` are eza; git abbrs `gst gd ga gc gp gl gco`; `cd.. N` goes up N levels.
+- `git diff`/`show`/`log -p` are rendered by delta (word-level highlights); `n`/`N` jump between files. For two columns: `git -c delta.side-by-side=true diff`.
 
 ## Layout
 

@@ -12,6 +12,21 @@
 	prune = true
 [diff]
 	algorithm = histogram
+	colorMoved = default
+# Diffs are rendered by delta (installed by install.sh): syntax highlighting,
+# word-level changes, line numbers. In the pager, n/N jump between files.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	# git hands its pager LESS=FRX. The X keeps less on the main screen, where
+	# the scroll wheel moves the terminal's scrollback instead of the diff.
+	pager = less -FR -+X
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+	dark = true
 [merge]
 	conflictStyle = zdiff3
 [rerere]

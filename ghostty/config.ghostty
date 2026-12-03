@@ -7,6 +7,12 @@ font-style-italic = Oblique
 font-style-bold-italic = Bold Oblique
 font-size = 16
 
+# Near-black with a slight warm tint, instead of the default dark grey.
+background = #0c0a09
+
+# No progress bar at the top of the window (apps request it via OSC 9;4).
+progress-style = false
+
 # Start fish directly, so the login shell can stay zsh (changing it with chsh
 # needs admin rights to edit /etc/shells).
 command = /opt/homebrew/bin/fish

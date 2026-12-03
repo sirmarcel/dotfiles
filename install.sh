@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Set up fish, fzf, gh, fresh (editor), emde (markdown reader) and some Rust
-# CLI tools (eza, fd, bat, zoxide, btm), and link config files into $HOME.
+# CLI tools (eza, fd, bat, zoxide, btm, delta), and link config files into $HOME.
 #
 # - Linux dev machines: can run automatically on every start (e.g. from a
 #   dotfiles hook). Tools are downloaded into ~/.local/bin, which should be in
@@ -26,6 +26,7 @@ FD_VERSION=10.5.2
 BAT_VERSION=0.27.0
 ZOXIDE_VERSION=0.10.0
 BOTTOM_VERSION=0.15.0
+DELTA_VERSION=0.23.0
 # emde has no Homebrew formula, so this one is a pinned download on macOS too.
 EMDE_VERSION=0.1.4
 
@@ -113,13 +114,18 @@ install_linux() {
       tar -xz -C "$BIN" --strip-components=1 "fresh-editor-$fish_arch-unknown-linux-musl/fresh"
   fi
 
-  # Rust CLI tools. eza has no aarch64 musl build, so use gnu for it.
-  local t="$fish_arch-unknown-linux-musl"
+  # Rust CLI tools. eza and delta have no aarch64 musl build, so use gnu there.
+  local t="$fish_arch-unknown-linux-musl" delta_t
   fetch_bin eza ./eza "https://github.com/eza-community/eza/releases/download/v$EZA_VERSION/eza_$fish_arch-unknown-linux-gnu.tar.gz"
   fetch_bin fd "fd-v$FD_VERSION-$t/fd" "https://github.com/sharkdp/fd/releases/download/v$FD_VERSION/fd-v$FD_VERSION-$t.tar.gz"
   fetch_bin bat "bat-v$BAT_VERSION-$t/bat" "https://github.com/sharkdp/bat/releases/download/v$BAT_VERSION/bat-v$BAT_VERSION-$t.tar.gz"
   fetch_bin zoxide zoxide "https://github.com/ajeetdsouza/zoxide/releases/download/v$ZOXIDE_VERSION/zoxide-$ZOXIDE_VERSION-$t.tar.gz"
   fetch_bin btm btm "https://github.com/ClementTsang/bottom/releases/download/$BOTTOM_VERSION/bottom_$t.tar.gz"
+  case "$fish_arch" in
+    x86_64) delta_t="$t" ;;
+    *) delta_t="$fish_arch-unknown-linux-gnu" ;;
+  esac
+  fetch_bin delta "delta-$DELTA_VERSION-$delta_t/delta" "https://github.com/dandavison/delta/releases/download/$DELTA_VERSION/delta-$DELTA_VERSION-$delta_t.tar.gz"
 
   install_emde "$fish_arch-unknown-linux-gnu"
 
@@ -153,7 +159,7 @@ install_macos() {
     exit 1
   fi
   local pkg
-  for pkg in fish fzf gh fresh-editor eza fd bat zoxide bottom; do
+  for pkg in fish fzf gh fresh-editor eza fd bat zoxide bottom git-delta; do
     brew list --formula "$pkg" >/dev/null 2>&1 || brew install "$pkg"
   done
   case "$(uname -m)" in
@@ -178,6 +184,20 @@ for f in "$DOTFILES"/fish/functions/*.fish; do
 done
 if [ "$(uname -s)" = Darwin ]; then
   link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
+fi
+link tmux/tmux.conf "$HOME/.tmux.conf"
+
+# Claude Code: link our commands, and import the shared instructions from
+# ~/.claude/CLAUDE.md. That file is appended to, never replaced: it also holds
+# machine-specific instructions that do not belong in this repo.
+for f in "$DOTFILES"/claude/commands/*.md; do
+  [ -e "$f" ] || continue
+  link "claude/commands/$(basename "$f")" "$HOME/.claude/commands/$(basename "$f")"
+done
+link claude/global.md "$HOME/.claude/dotfiles.md"
+if ! grep -qxF '@~/.claude/dotfiles.md' "$HOME/.claude/CLAUDE.md" 2>/dev/null; then
+  log "importing shared instructions from ~/.claude/CLAUDE.md"
+  printf '\n@~/.claude/dotfiles.md\n' >>"$HOME/.claude/CLAUDE.md"
 fi
 
 # Include our git settings without replacing ~/.gitconfig, which other tools and
