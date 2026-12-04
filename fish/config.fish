@@ -13,6 +13,12 @@ if type -q mise
     mise activate fish | source
 end
 
+# Ghostty shows true colour, but COLORTERM (how programs learn that) does not
+# survive ssh, so programs on a remote machine fall back to 256 colours.
+if not set -q COLORTERM; and test "$TERM" = xterm-ghostty
+    set -gx COLORTERM truecolor
+end
+
 # Claude Code drops to 256 colours inside tmux unless told otherwise. Our tmux
 # passes true colour through (see tmux/tmux.conf).
 set -gx CLAUDE_CODE_TMUX_TRUECOLOR 1

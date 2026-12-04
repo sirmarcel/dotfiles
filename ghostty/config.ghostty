@@ -14,6 +14,26 @@ font-size = 16
 # Near-black with a slight warm tint, instead of the default dark grey.
 background = #0c0a09
 
+# The 16 named colours, which most command-line tools use (git, ls, tmux's
+# status bar, prompts). Ghostty's defaults are pastel; these are saturated.
+# Order: black red green yellow blue magenta cyan white, then the bright set.
+palette = 0=#1c1c1e
+palette = 1=#ff453a
+palette = 2=#32d74b
+palette = 3=#ffd60a
+palette = 4=#0a84ff
+palette = 5=#bf5af2
+palette = 6=#64d2ff
+palette = 7=#d1d1d6
+palette = 8=#7c7c80
+palette = 9=#ff6961
+palette = 10=#5ee27a
+palette = 11=#ffe14d
+palette = 12=#409cff
+palette = 13=#da8fff
+palette = 14=#8fe1ff
+palette = 15=#ffffff
+
 # No progress bar at the top of the window (apps request it via OSC 9;4).
 progress-style = false
 
