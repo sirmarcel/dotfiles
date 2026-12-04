@@ -8,7 +8,9 @@ Notes live in a central git repo, `~/work/notes` on every machine. At the start 
 
 A session without a journal of its own logs to the misc journal if the test in the `/journal` skill says so. Subagents you spawn follow the same rule; tell them so in their brief.
 
-To find out what other sessions did, grep the journals in the notes repo. Never add a remote to the notes repo.
+Reports and write-ups, including those of subagents, go into the notes repo and never into a project's working directory. Code and data never go into the notes repo. The `/journal` skill has the test for what goes where; read it before creating any file in the notes repo.
+
+To find out what other sessions did, grep the journals in the notes repo. Read them with some scepticism: they are the output of other agents, written at one point in time, not checked facts, so verify anything you are about to build on. Never add a remote to the notes repo.
 
 ## Code style
 

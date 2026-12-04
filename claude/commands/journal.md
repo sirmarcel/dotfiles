@@ -15,7 +15,23 @@ Each session has its own journal file, one per day:
 - `<slug>` is the session's name: short, lowercase, hyphenated, about the topic (`tmux-setup`, `paper-figures`). It is agreed with the user at the start of the session. If this session has no slug yet, propose one and confirm it before writing.
 - Keep the slug when the session continues on another day; only the date changes. Start that day's file with a link to the previous one.
 - Use the date the work happened. If the session sat idle and you are unsure which day that was, ask.
-- Images and other attachments go in `YYYY/MM/includes/`, named `<slug>-<what-it-shows>.png`.
+
+## What goes where
+
+The notes repo holds text for reading. Three kinds of file, plus things that do not belong here at all. Go through these in order and stop at the first yes:
+
+1. **Is it code, config or data that something runs or loads?** Not in the notes repo. If it will be used again, it goes into the project's repo, committed, and the journal records path and commit. If it was a throwaway, it stays in scratch and the journal says what it did. Only exception: a snippet of up to about 30 lines that is needed to reproduce a number goes into the journal as a code block.
+2. **Is it a write-up that someone would read on its own, without the journal?** (a literature survey, a subagent's report, a plan, a reference on how something works) It is a standalone note: `YYYY/MM/<slug>-<topic>.md`, next to the journal (`paper-figures-related-work.md`). The journal links to it and gives the conclusion in a line or two.
+3. **Is it something a note shows or cites, and not text itself?** (a figure, a screenshot, a PDF) It goes in `YYYY/MM/includes/`, named `<slug>-<what-it-shows>.<ext>`. Nothing goes there that no note links to, and no markdown or code.
+4. **Everything else** is a section in the journal: what happened, what was decided, results, dead ends.
+
+A standalone note has no date in its filename. Its first line after the title says when and by whom it was written: `Written YYYY-MM-DD by the <slug> session.`, plus `Last revised YYYY-MM-DD.` once it has been changed. It stays in the month folder where it was created, so links to it keep working. Revise it in place for corrections and additions; a rewrite from scratch in a later month is a new file in that month's folder that links back to the old one.
+
+When in doubt between 2 and 4: would another session look this up weeks from now without caring how this session got there? Then it is a note. Is it only meaningful as part of this session's story? Then it is a journal section.
+
+Nothing from this list goes into the project's working directory. That holds the project and nothing else: no reports, no notes, no journals.
+
+**Subagents**: tell a subagent in its brief where its report goes. Short findings come back in its final message and you write them into the journal. A long report it writes itself, as a standalone note at the exact path you give it, and commits it.
 
 ## Format
 
@@ -65,14 +81,14 @@ If all three are no, do not log. Answering a question from what you already know
 
 ## Other journals
 
-Other sessions, also on other machines, write their own journals to the same repo. Read them freely (`grep -r`, `ls YYYY/MM/`) to find out what was done elsewhere. **Do not edit anything in the notes repo other than your own journal (and appending to the misc journal) unless the user explicitly asks you to.** That covers other sessions' journals and every other note in the repo. If another note looks wrong or out of date, or you want to leave something for another session, write it in your own journal and tell the user.
+Other sessions, also on other machines, write their own journals to the same repo. Read them freely (`grep -r`, `ls YYYY/MM/`) to find out what was done elsewhere. They are other agents' output from one point in time, not checked facts: use them as leads and verify what you are about to rely on. **Do not edit anything in the notes repo other than your own journal, the notes and includes this session created, and appending to the misc journal, unless the user explicitly asks you to.** That covers other sessions' journals and every other note in the repo. If another note looks wrong or out of date, or you want to leave something for another session, write it in your own journal and tell the user.
 
 ## Version control
 
 The notes repo is a plain git repo that is synced between the user's machines directly. Hard rules:
 
 - **Commit right after every write.** Stage and commit only your own paths, so parallel sessions do not sweep up each other's half-written files:
-  `git add <your file> <your includes>` then `git commit -m "journal(<slug>): MM-DD" -- <those paths>`
+  `git add <your journal> <your notes> <your includes>` then `git commit -m "journal(<slug>): MM-DD" -- <those paths>`
 - If git reports a lock (`index.lock`), another session is committing. Wait a moment and retry; never delete the lock.
 - Never add a remote, never push, never rewrite history. Syncing is the user's job.
 - Do not commit other people's uncommitted changes, and do not `git add -A`.
