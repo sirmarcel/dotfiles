@@ -9,3 +9,7 @@ Notes live in a central git repo, `~/work/notes` on every machine. At the start 
 A session without a journal of its own logs to the misc journal if the test in the `/journal` skill says so. Subagents you spawn follow the same rule; tell them so in their brief.
 
 To find out what other sessions did, grep the journals in the notes repo. Never add a remote to the notes repo.
+
+## Code style
+
+Generally, you are expected to follow the coding style guide of the projects you're working on. Beyond that (or if none is available), my preference is for conciseness, minimalism, and being straight to the point. Avoid jargon. Avoid over-explaining. Very much avoid re-telling stories of "how things came to be" -- that is what project journals are for, code is for "how it is now". Comments are only needed for things that are difficult to retrace from the code, like very complex logic or hacks or math-y code that needs equations. Docstrings also should be short and to the point. Use standard terminology wherever possible and be wary of inventing your own jargon.
