@@ -6,7 +6,7 @@ If the project root has `.claude/journal.md`, read it first and follow it. Its i
 
 ## Location
 
-The notes repo is `$NOTES_DIR` if set, otherwise the first of `~/notes`, `~/work/notes` that exists. Always use absolute paths.
+The notes repo is `~/work/notes`, on every machine. Always use absolute paths.
 
 Each session has its own journal file, one per day:
 
