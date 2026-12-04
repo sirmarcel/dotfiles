@@ -162,6 +162,8 @@ install_macos() {
   for pkg in fish fzf gh fresh-editor eza fd bat zoxide bottom git-delta; do
     brew list --formula "$pkg" >/dev/null 2>&1 || brew install "$pkg"
   done
+  # Fallback font for the terminal (see ghostty/config.ghostty).
+  brew list --cask font-julia-mono >/dev/null 2>&1 || brew install --cask font-julia-mono
   case "$(uname -m)" in
     arm64) install_emde aarch64-apple-darwin ;;
     *) install_emde x86_64-apple-darwin ;;

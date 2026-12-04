@@ -1,5 +1,9 @@
 # Ghostty (macOS). Linked to ~/.config/ghostty/config.ghostty by install.sh.
 font-family = Berkeley Mono
+# Fallback for everything Berkeley Mono lacks (Greek, sub- and superscripts,
+# most math, many interface symbols). Listed explicitly so that the system does
+# not pick a different font per symbol. Test sheet: ghostty/font-test.sh
+font-family = JuliaMono
 # Condensed faces share the family, so pin the regular-width styles explicitly.
 font-style = Regular
 font-style-bold = Bold
