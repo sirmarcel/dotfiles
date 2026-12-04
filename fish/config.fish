@@ -13,6 +13,10 @@ if type -q mise
     mise activate fish | source
 end
 
+# Claude Code drops to 256 colours inside tmux unless told otherwise. Our tmux
+# passes true colour through (see tmux/tmux.conf).
+set -gx CLAUDE_CODE_TMUX_TRUECOLOR 1
+
 # Interactive ----------------------------------------------------------------
 if status is-interactive
     set -g fish_greeting
