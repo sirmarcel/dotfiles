@@ -15,3 +15,7 @@ To find out what other sessions did, grep the journals in the notes repo. Read t
 ## Code style
 
 Generally, you are expected to follow the coding style guide of the projects you're working on. Beyond that (or if none is available), my preference is for conciseness, minimalism, and being straight to the point. Avoid jargon. Avoid over-explaining. Very much avoid re-telling stories of "how things came to be" -- that is what project journals are for, code is for "how it is now". Comments are only needed for things that are difficult to retrace from the code, like very complex logic or hacks or math-y code that needs equations. Docstrings also should be short and to the point. Use standard terminology wherever possible and be wary of inventing your own jargon.
+
+## GitHub interactions
+
+Generally, do not post anything (issues, PRs) without explicit instruction. If you do, always include a byline that makes it obvious that you wrote on my behalf -- you're using my account after all.
