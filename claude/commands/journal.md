@@ -4,6 +4,10 @@ Update this session's journal in the central notes repo.
 
 If the project root has `.claude/journal.md`, read it first and follow it. Its instructions override everything below (for example a project that keeps its own `journal/` folder).
 
+## Look first
+
+Before creating a file or opening a new topic, see what was written recently: `git log --since="3 days ago" --name-status --format="%h %ad %s" --date=short` in the notes repo, and read the summary of anything that touches your topic. When the user mentions a note, a discussion or "the other session" without a path, it is most likely among these: find it by recency, do not guess from filenames. If something recent already covers your topic, link to it and say how yours relates, or ask the user whether yours belongs there.
+
 ## Location
 
 The notes repo is `~/work/notes`, on every machine. Always use absolute paths.
