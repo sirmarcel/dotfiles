@@ -11,6 +11,11 @@ font-style-italic = Oblique
 font-style-bold-italic = Bold Oblique
 font-size = 16
 
+# JuliaMono has monochrome glyphs for these emoji and would win over the system
+# emoji font. The list is every codepoint with Emoji_Presentation=Yes that
+# JuliaMono covers; text-by-default symbols (✔ ⚠ ▶ ⏺ …) stay monochrome.
+font-codepoint-map = U+231A-U+231B,U+23E9-U+23EC,U+23F0,U+23F3,U+25FD-U+25FE,U+2614-U+2615,U+2648-U+2653,U+267F,U+2693,U+26A1,U+26AA-U+26AB,U+26BD-U+26BE,U+26C4-U+26C5,U+26CE,U+26D4,U+26EA,U+26F2-U+26F3,U+26F5,U+26FA,U+26FD,U+2705,U+270A-U+270B,U+2728,U+274C,U+274E,U+2753-U+2755,U+2757,U+2795-U+2797,U+27B0,U+27BF,U+2B1B-U+2B1C,U+2B50,U+2B55,U+1F004,U+1F0CF,U+1F18E,U+1F191-U+1F19A,U+1F201,U+1F4AC,U+1F6DC,U+1F7F0,U+1FA9D=Apple Color Emoji
+
 # Near-black with a slight warm tint, instead of the default dark grey.
 background = #0c0a09
 
