@@ -189,19 +189,6 @@ if [ "$(uname -s)" = Darwin ]; then
 fi
 link tmux/tmux.conf "$HOME/.tmux.conf"
 
-# Claude Code: link our commands, and import the shared instructions from
-# ~/.claude/CLAUDE.md. That file is appended to, never replaced: it also holds
-# machine-specific instructions that do not belong in this repo.
-for f in "$DOTFILES"/claude/commands/*.md; do
-  [ -e "$f" ] || continue
-  link "claude/commands/$(basename "$f")" "$HOME/.claude/commands/$(basename "$f")"
-done
-link claude/global.md "$HOME/.claude/dotfiles.md"
-if ! grep -qxF '@~/.claude/dotfiles.md' "$HOME/.claude/CLAUDE.md" 2>/dev/null; then
-  log "importing shared instructions from ~/.claude/CLAUDE.md"
-  printf '\n@~/.claude/dotfiles.md\n' >>"$HOME/.claude/CLAUDE.md"
-fi
-
 # Include our git settings without replacing ~/.gitconfig, which other tools and
 # gh also write to (credential helpers etc.).
 if ! git config --global --get-all include.path 2>/dev/null | grep -qxF "$DOTFILES/git/gitconfig"; then

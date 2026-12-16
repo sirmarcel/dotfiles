@@ -54,8 +54,9 @@ git config --global user.email "you@example.com"
 | `fish/fish_plugins` | `~/.config/fish/fish_plugins` (fisher plugin list) |
 | `fish/functions/*.fish` | `~/.config/fish/functions/` (your own commands) |
 | `git/gitconfig` | included from `~/.gitconfig` |
+| `tmux/tmux.conf` | `~/.tmux.conf` |
+| `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` (macOS only) |
 | `macos/` | not linked; manual Mac setup (keyboard layout), see `macos/README.md` |
-| `claude/commands/journal.md` | not linked; Claude Code `/journal` command, copy to `~/.claude/commands/` |
 
 To add a command, create `fish/functions/<name>.fish` and re-run `install.sh`.
 To add a fish plugin, run `fisher install <owner/repo>`, which records it in
